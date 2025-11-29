@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVerse India - Investment Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .presentation {
+            width: 100%;
+            position: relative;
+        }
+
+        .slide {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 60px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 300;
+            z-index: 10;
+        }
+
+        .logo {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 0%, #999 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        h2 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -1px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .tagline {
+            font-size: 22px;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .content {
+            max-width: 1400px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid #333;
+            padding: 35px;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: #666;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 50px;
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 16px;
+            border: 1px solid #333;
+            margin: 20px 0;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #fff 0%, #666 100%);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .metric:hover::after {
+            transform: scaleX(1);
+        }
+
+        .metric:hover {
+            transform: scale(1.05);
+            border-color: #666;
+        }
+
+        .metric-value {
+            font-size: 64px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            animation: countUp 1.5s ease;
+        }
+
+        .metric-label {
+            font-size: 18px;
+            color: #999;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .feature-box:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #666;
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 56px;
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-box:hover .feature-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        li {
+            padding: 18px 0;
+            border-bottom: 1px solid #333;
+            font-size: 18px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        li:hover {
+            padding-left: 10px;
+            color: #fff;
+        }
+
+        li:before {
+            content: "▸";
+            margin-right: 15px;
+            color: #666;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        li:hover:before {
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .timeline {
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 0.8s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+
+        .timeline-date {
+            min-width: 180px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-left: 40px;
+            border-left: 3px solid #333;
+            transition: border-color 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            border-left-color: #666;
+        }
+
+        .timeline-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .timeline-desc {
+            font-size: 17px;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-avatar {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 3px solid #333;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            color: #666;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-avatar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .team-member:hover .team-avatar::before {
+            left: 100%;
+        }
+
+        .team-member:hover .team-avatar {
+            border-color: #666;
+            transform: scale(1.1);
+        }
+
+        .team-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .team-role {
+            font-size: 18px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .team-desc {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+        }
+
+        .btn {
+            background: rgba(26, 26, 26, 0.9);
+            border: 1px solid #333;
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            background: #333;
+            border-color: #666;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #1a1a1a;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #fff 0%, #666 100%);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .contact-info {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 20px;
+            color: #999;
+        }
+
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 2px solid #666;
+            transition: all 0.3s ease;
+            padding-bottom: 2px;
+        }
+
+        .contact-info a:hover {
+            border-bottom-color: #fff;
+            padding-bottom: 5px;
+        }
+
+        .table {
+            width: 100%;
+            margin-top: 40px;
+            border-collapse: collapse;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table th,
+        .table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #fff;
+            background: rgba(26, 26, 26, 0.9);
+            font-size: 16px;
+        }
+
+        .table td {
+            color: #ccc;
+            font-size: 15px;
+        }
+
+        .table tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.01);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #666;
+            font-size: 14px;
+            animation: bounce 2s infinite;
+            z-index: 999;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #333;
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #666;
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .product-number {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #999;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-3, .team-grid, .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            h2 {
+                font-size: 36px;
+            }
+
+            .slide {
+                padding: 60px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-3, .grid-4, .team-grid, .product-grid, .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .controls {
+                bottom: 20px;
+                padding: 10px 20px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide visible">
+            <div class="logo">CryptoVerse India</div>
+            <div class="slide-number">01 / 18</div>
+            <div class="content">
+                <h1>CryptoVerse India</h1>
+                <p class="subtitle">India's First Complete Crypto Ecosystem</p>
+                <p class="tagline">"9 Products. 1 Platform. Infinite Possibilities."</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="logo">CryptoVerse India</div>
+            <div class="slide-number">02 / 18</div>
+            <div class="content">
+                <h2>The Problem We're Solving</h2>
+                <div class="grid-4">
+                    <div class="card">
+                        <h3>🚫 For Crypto Users</h3>
+                        <ul>
+                            <li>High fees (0.5-1.5%) on existing exchanges</li>
+                            <li>Limited payment options (crypto → INR difficult)</li>
+                            <li>No integrated solutions (separate apps for everything)</li>
+                            <li>Complex interfaces for beginners</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>💼 For Businesses</h3>
+                        <ul>
+                            <li>Cannot accept crypto payments</li>
+                            <li>High remittance fees (3-5% international)</li>
+                            <li>No crypto payroll solutions</li>
+                            <li>Limited DAO treasury management</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>📊 For Investors</h3>
+                        <ul>
+                            <li>No systematic investment options (SIP)</li>
+                            <li>High volatility scares retail investors</li>
+                            <li>No stable crypto assets like gold-backed tokens</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🏪 For Merchants</h3>
+                        <ul>
+                            <li>Cannot accept crypto at physical stores</li>
+                            <li>No instant crypto-to-INR conversion</li>
+                            <li>Missing out on crypto-rich customers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Market Opportunity -->
+        <div class="slide">
+            <div class="logo">CryptoVerse India</div>
+            <div class="slide-number">03 / 18</div>
+            <div class="content">
+                <h2>Massive Market Opportunity</h2>
+                <div class="grid-3">
+                    <div class="metric">
+                        <div class="metric-value">₹19,000 Cr</div>
+                        <div class="metric-label">Total Addressable Market (TAM)</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">5+ Crore</div>
+                        <div class="metric-label">Crypto Users in India</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">200%</div>
+                        <div class="metric-label">Year-over-Year Growth Rate</div>
+                    </div>
+                </div>
+                <h3 style="margin-top: 50px; text-align: center;">Market Breakdown</h3>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-number">₹5,000 Cr</div>
+                        <div class="stat-label">Exchange Trading</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">₹3,000 Cr</div>
+                        <div class="stat-label">Remittance ($100B/year)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">₹10,000 Cr</div>
+                        <div class="stat-label">Digital Payments</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">₹1,000 Cr</div>
+                        <div class="stat-label">Gold Tokenization</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Our Solution - Overview -->
+        <div class="slide">
+            <div class="logo">CryptoVerse India</div>
+            <div class="slide-number">04 / 18</div>
+            <div class="content">
+                <h2>Our Solution: 9-in-1 Crypto Ecosystem</h2>
+                <p class="subtitle">All-in-One Platform | Web + Mobile (iOS & Android)</p>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 1</div>
+                        <div class="product-title">💱 Complete Crypto Exchange</div>
+                        <div class="product-desc">Spot, Margin, Futures, Options trading with 0.1-0.3% fees</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 2</div>
+                        <div class="product-title">💼 Crypto Payroll</div>
+                        <div class="product-desc">Global companies → Indian employees with auto-conversion</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 3</div>
+                        <div class="product-title">🌍 International Remittance</div>
+                        <div class="product-desc">0.5-1% fees, 5-10 min transfers (India ↔ UAE/USA/UK)</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 4</div>
+                        <div class="product-title">📈 Crypto SIP</div>
+                        <div class="product-desc">Systematic investment from ₹500/month with goal-based portfolios</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 5</div>
+                        <div class="product-title">🏪 Payment Processing</div>
+                        <div class="product-desc">Accept crypto at shops, instant INR conversion, 1% fee</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 6</div>
+                        <div class="product-title">🪙 Gold Tokenization</div>
+                        <div class="product-desc">Convert jewelry to blockchain tokens, trade or redeem anytime</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 7</div>
+                        <div class="product-title">🏛️ DAO Treasury Management</div>
+                        <div class="product-desc">Multi-sig wallets, automated payroll, proposal voting</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 8</div>
+                        <div class="product-title">🎨 NFT Loyalty Programs</div>
+                        <div class="product-desc">White-label solution for brands, tradeable loyalty points</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-number">PRODUCT 9</div>
+                        <div class="product-title">📱 SocialFi Platform</div>
+                        <div class="product-desc">Social media with creator coins, tipping, NFT content</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Exchange Features -->
+        <div class="slide">
+            <div class="logo">CryptoVerse India</div>
+            <div class="slide-number">05 / 18</div>
+            <div class="content">
+                <h2>Product Deep Dive: Crypto Exchange</h2>
+                <div class="two-column">
+                    <div>
+                        <h3>Trading Features</h3>
+                        <ul>
+                            <li>Spot Trading: Market, Limit, Stop orders</li>
+                            <li>Margin Trading: 10x-100x leverage</li>
+                            <li>Futures Trading: Perpetual & Quarterly contracts</li>
+                            <li>Options Trading: Call & Put options</li>
+                            <li>P2P Marketplace: Direct user-to-user trading</li>
+                            <li>Staking: Earn 5-15% APY</li>
+                            <li>DeFi Integration: Access to liquidity pools</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Competitive Advantages</h3>
+                        <div class="card">
+                            <h3>💰 Lower Fees</h3>
+                            <p style="color: #999; margin-top: 15px; line-height: 1.8;">0.1-0.3% vs 0.5-1% of competitors - saving users millions</p>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>🎯 Better UX</h3>
+                            <p style="color: #999; margin-top: 15px; line-height: 1.8;">Simplified interface built specifically for Indian users</p>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>⚡ Smart Routing</h3>
+                            <p style="color: #999; margin-top: 15px; line-height: 1.8;">Automatically finds best prices across exchanges</p>
+                        </div></div>
+                </div>
+                <div class="metric" style="margin-top: 40px;">
+                    <div class="metric-value">₹10.8 Cr</div>
+                    <div class="metric-label">Annual Revenue Potential from Exchange Alone (₹10 Cr daily volume @ 0.3%)</div>
+                </div>
+            </div>
+        </div>
+    <!-- Slide 6: Unique Products -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">06 / 18</div>
+        <div class="content">
+            <h2>Our Unique Products (No One Else Has These)</h2>
+            <div class="grid-3">
+                <div class="feature-box">
+                    <div class="feature-icon">💼</div>
+                    <div class="feature-title">Crypto Payroll</div>
+                    <div class="feature-desc">500,000+ Indians work for global companies. Companies pay in USDT/USDC, we convert to INR with TDS calculation included</div>
+                    <div style="margin-top: 20px; color: #666; font-size: 13px;">Market: ₹9 Cr/year revenue potential</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-title">Fast Remittance</div>
+                    <div class="feature-desc">Send money India ↔ UAE/USA/UK in 5-10 minutes at 0.5-1% fee vs traditional 3-5% fees taking 2-3 days</div>
+                    <div style="margin-top: 20px; color: #666; font-size: 13px;">Market: ₹4 Cr/year from $100B NRI remittances</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🪙</div>
+                    <div class="feature-title">Gold Tokenization</div>
+                    <div class="feature-desc">Indians hold 25,000 tonnes of gold (₹125 lakh crore). Tokenize idle jewelry, trade or lend it on blockchain</div>
+                    <div style="margin-top: 20px; color: #666; font-size: 13px;">1 token = 1 gram gold, backed by physical vaults</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-title">Crypto SIP</div>
+                    <div class="feature-desc">Like mutual fund SIP but for crypto. Auto-invest ₹500-50,000 monthly with goal-based portfolios and tax-loss harvesting</div>
+                    <div style="margin-top: 20px; color: #666; font-size: 13px;">Target: 5 Crore crypto holders</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🏪</div>
+                    <div class="feature-title">Merchant Payments</div>
+                    <div class="feature-desc">Pay with crypto at local shops via QR code. Merchant gets INR instantly. Taps into ₹10,000 Cr+ daily retail transactions</div>
+                    <div style="margin-top: 20px; color: #666; font-size: 13px;">1% customer fee, instant conversion</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🏛️</div>
+                    <div class="feature-title">DAO Management</div>
+                    <div class="feature-desc">For 1000+ Indian Web3 projects. Multi-sig wallets, automated payroll, proposal voting, tax calculation - all in one</div>
+                    <div style="margin-top: 20px; color: #666; font-size: 13px;">₹50K-5L per DAO/month</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Competitive Analysis -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">07 / 18</div>
+        <div class="content">
+            <h2>Competitive Analysis</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>CryptoVerse</th>
+                        <th>CoinDCX</th>
+                        <th>WazirX</th>
+                        <th>Binance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Spot Trading Fees</td>
+                        <td><span class="highlight">0.1%</span></td>
+                        <td>0.5%</td>
+                        <td>0.5%</td>
+                        <td>0.1%</td>
+                    </tr>
+                    <tr>
+                        <td>Margin Trading</td>
+                        <td><span class="highlight">✅ 100x</span></td>
+                        <td>✅ 10x</td>
+                        <td>❌</td>
+                        <td>✅ 125x</td>
+                    </tr>
+                    <tr>
+                        <td>Crypto Payroll</td>
+                        <td><span class="highlight">✅</span></td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td>Remittance</td>
+                        <td><span class="highlight">✅</span></td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td>Crypto SIP</td>
+                        <td><span class="highlight">✅</span></td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td>Payment Processing</td>
+                        <td><span class="highlight">✅</span></td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td>Gold Tokenization</td>
+                        <td><span class="highlight">✅</span></td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td>DAO Management</td>
+                        <td><span class="highlight">✅</span></td>
+                        <td>❌</td>
+                        <td>❌</td>
+                        <td>❌</td>
+                    </tr>
+                    <tr>
+                        <td>India-Focused</td>
+                        <td><span class="highlight">✅✅✅</span></td>
+                        <td>✅</td>
+                        <td>✅</td>
+                        <td>❌</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 40px; text-align: center;">
+                <h3 style="color: #fff;">Our Advantage: <span class="highlight">9 Products vs Competitors' 1-2 Products</span></h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Revenue Model -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">08 / 18</div>
+        <div class="content">
+            <h2>Revenue Streams (Multiple Income Sources)</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Revenue Source</th>
+                        <th>Model</th>
+                        <th>Year 1 Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Exchange Trading</td>
+                        <td>0.1-0.3% per trade</td>
+                        <td>₹5 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Margin Trading</td>
+                        <td>0.05% + funding fees</td>
+                        <td>₹2 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>P2P Escrow</td>
+                        <td>0.5% per transaction</td>
+                        <td>₹1 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Staking Commission</td>
+                        <td>10% of rewards</td>
+                        <td>₹50 L</td>
+                    </tr>
+                    <tr>
+                        <td>Crypto Payroll</td>
+                        <td>1-1.5% per transaction</td>
+                        <td>₹3 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Remittance</td>
+                        <td>0.5-1% per transfer</td>
+                        <td>₹4 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Payment Processing</td>
+                        <td>1% (customer pays)</td>
+                        <td>₹2 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Crypto SIP</td>
+                        <td>1.5% annual management</td>
+                        <td>₹1 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Gold Tokenization</td>
+                        <td>0.5% + 0.3% annual</td>
+                        <td>₹50 L</td>
+                    </tr>
+                    <tr>
+                        <td>DAO Treasury (B2B)</td>
+                        <td>₹50K-5L per DAO/month</td>
+                        <td>₹2 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>NFT Loyalty (B2B)</td>
+                        <td>₹50K-5L per brand/month</td>
+                        <td>₹2 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Withdrawal Fees</td>
+                        <td>₹50-200 per withdrawal</td>
+                        <td>₹1 Cr</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.1); font-weight: 600;">
+                        <td colspan="2"><strong>TOTAL YEAR 1</strong></td>
+                        <td><strong>₹24 Crore</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 9: Financial Projections -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">09 / 18</div>
+        <div class="content">
+            <h2>5-Year Financial Projections</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Users</th>
+                        <th>Daily Volume</th>
+                        <th>Revenue</th>
+                        <th>Costs</th>
+                        <th>Profit</th>
+                        <th>Valuation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Year 1 (2025)</td>
+                        <td>150,000</td>
+                        <td>₹150 Cr</td>
+                        <td>₹24 Cr</td>
+                        <td>₹7.2 Cr</td>
+                        <td>₹16.8 Cr</td>
+                        <td>₹100 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Year 2 (2026)</td>
+                        <td>500,000</td>
+                        <td>₹500 Cr</td>
+                        <td>₹80 Cr</td>
+                        <td>₹20 Cr</td>
+                        <td>₹60 Cr</td>
+                        <td>₹500 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Year 3 (2027)</td>
+                        <td>1,500,000</td>
+                        <td>₹1,500 Cr</td>
+                        <td>₹250 Cr</td>
+                        <td>₹50 Cr</td>
+                        <td>₹200 Cr</td>
+                        <td>₹2,000 Cr</td>
+                    </tr>
+                    <tr>
+                        <td>Year 4 (2028)</td>
+                        <td>3,000,000</td>
+                        <td>₹3,000 Cr</td>
+                        <td>₹600 Cr</td>
+                        <td>₹100 Cr</td>
+                        <td>₹500 Cr</td>
+                        <td>₹5,000 Cr</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.1);">
+                        <td><strong>Year 5 (2029)</strong></td>
+                        <td><strong>5,000,000</strong></td>
+                        <td><strong>₹5,000 Cr</strong></td>
+                        <td><strong>₹1,200 Cr</strong></td>
+                        <td><strong>₹200 Cr</strong></td>
+                        <td><strong>₹1,000 Cr</strong></td>
+                        <td><strong>₹10,000 Cr</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="grid-3" style="margin-top: 40px;">
+                <div class="metric">
+                    <div class="metric-value">70-83%</div>
+                    <div class="metric-label">Profit Margins (Improving over time)</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">₹1,500</div>
+                    <div class="metric-label">Avg Revenue Per User/Year</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">100x</div>
+                    <div class="metric-label">Valuation Growth Potential (5 years)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Go-to-Market Strategy -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">10 / 18</div>
+        <div class="content">
+            <h2>Go-to-Market Strategy</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Phase 1 (Month 1-3)</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Launch & Initial Traction</div>
+                        <div class="timeline-desc">
+                            <strong>Focus:</strong> Exchange + Payroll + Basic features<br>
+                            <strong>Target:</strong> 10,000 users, ₹10 Cr daily volume<br>
+                            <strong>Channels:</strong> Social media (Instagram, Twitter, YouTube), crypto communities (Reddit, Telegram), referral program (₹500 per referral)<br>
+                            <strong>Budget:</strong> ₹20 Lakh
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Phase 2 (Month 4-6)</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Growth & Product Expansion</div>
+                        <div class="timeline-desc">
+                            <strong>Focus:</strong> Add Remittance + SIP + Payment Processing<br>
+                            <strong>Target:</strong> 50,000 users, ₹50 Cr daily volume<br>
+                            <strong>Channels:</strong> Influencer marketing (crypto YouTubers), content marketing (blogs, guides), performance marketing (Google, Facebook), 1,000 merchants onboarded<br>
+                            <strong>Budget:</strong> ₹50 Lakh
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Phase 3 (Month 7-12)</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Scale & Full Feature Set</div>
+                        <div class="timeline-desc">
+                            <strong>Focus:</strong> Complete ecosystem - Gold + DAO + NFT + SocialFi<br>
+                            <strong>Target:</strong> 200,000 users, ₹200 Cr daily volume<br>
+                            <strong>Channels:</strong> TV ads (business channels), airport/metro advertising, events & conferences, brand partnerships<br>
+                            <strong>Budget:</strong> ₹1 Crore
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Year 2+</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Market Leadership</div>
+                        <div class="timeline-desc">
+                            <strong>Focus:</strong> Series A funding (₹20-50 Cr), exchange license application, 500,000 users, pan-India expansion<br>
+                            <strong>Target:</strong> Become Top 3 crypto platform in India
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Unit Economics -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">11 / 18</div>
+        <div class="content">
+            <h2>Unit Economics (Strong Fundamentals)</h2>
+            <div class="two-column">
+                <div class="card">
+                    <h3>💱 Exchange Revenue</h3>
+                    <ul>
+                        <li>Daily trading volume: ₹10 Cr (conservative)</li>
+                        <li>Average fee: 0.3%</li>
+                        <li>Daily revenue: ₹3 Lakh</li>
+                        <li>Annual revenue: ₹10.8 Crore</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>💼 Payroll Revenue</h3>
+                    <ul>
+                        <li>10,000 users × ₹50,000 salary</li>
+                        <li>Fee: 1.5%</li>
+                        <li>Monthly revenue: ₹75 Lakh</li>
+                        <li>Annual revenue: ₹9 Crore</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid-3" style="margin-top: 40px;">
+                <div class="metric">
+                    <div class="metric-value">₹500</div>
+                    <div class="metric-label">Customer Acquisition Cost (CAC)</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">₹50,000+</div>
+                    <div class="metric-label">Customer Lifetime Value (LTV)</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">100:1</div>
+                    <div class="metric-label">LTV:CAC Ratio (Exceptional)</div>
+                </div>
+            </div>
+            <p style="margin-top: 40px; text-align: center; color: #999; font-size: 18px;">
+                <strong>Why This Works:</strong> Multiple revenue streams per user, low customer acquisition costs through referrals, high retention due to integrated ecosystem
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 12: Technology & Security -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">12 / 18</div>
+        <div class="content">
+            <h2>Technology & Security</h2>
+            <div class="two-column">
+                <div>
+                    <h3 style="margin-bottom: 25px;">Blockchain Infrastructure</h3>
+                    <div class="card">
+                        <h3>⚙️ Multi-Chain Support</h3>
+                        <p style="color: #999; margin-top: 15px; line-height: 1.8;">Ethereum, Polygon, Binance Smart Chain, custom Layer 2 solution for low-cost transactions</p>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <h3>🔐 Smart Contracts</h3>
+                        <p style="color: #999; margin-top: 15px; line-height: 1.8;">Security audits by OpenZeppelin, decentralized oracle integration for price feeds</p>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <h3>⚡ Scalability</h3>
+                        <p style="color: #999; margin-top: 15px; line-height: 1.8;">100,000+ TPS, 99.99% uptime, sub-second trade execution</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 25px;">Security Measures</h3>
+                    <div class="card">
+                        <h3>🛡️ Fund Protection</h3>
+                        <p style="color: #999; margin-top: 15px; line-height: 1.8;">98% funds in multi-signature cold storage, ₹10-50 Cr insurance coverage</p>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <h3>🔒 User Security</h3>
+                        <p style="color: #999; margin-top: 15px; line-height: 1.8;">Two-factor authentication, biometric verification, device whitelisting</p>
+                    </div>
+                    <div class="card" style="margin-top: 20px;">
+                        <h3>✅ Compliance</h3>
+                        <p style="color: #999; margin-top: 15px; line-height: 1.8;">KYC/AML via DigiLocker integration, ISO 27001 certification, regular penetration testing, bug bounty program</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Regulatory Strategy -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">13 / 18</div>
+        <div class="content">
+            <h2>Regulatory Compliance & Strategy</h2>
+            <div class="grid-4">
+                <div class="card">
+                    <h3>✅ What's Legal Now</h3>
+                    <ul>
+                        <li>Trading cryptocurrencies</li>
+                        <li>Providing crypto wallet services</li>
+                        <li>Educational content</li>
+                        <li>Software/tools for trading</li>
+                        <li>P2P trading platforms</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>⚠️ Requires License</h3>
+                    <ul>
+                        <li>Payment Gateway: RBI approval (₹15 Cr capital)</li>
+                        <li>NBFC License: For lending (₹2 Cr capital)</li>
+                        <li>Crypto Exchange: Awaiting final rules</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📋 Our Compliance</h3>
+                    <ul>
+                        <li>KYC/AML implementation (DigiLocker, Aadhaar)</li>
+                        <li>TDS deduction (1% on crypto transactions)</li>
+                        <li>GST compliance (18% on fees)</li>
+                        <li>FEMA compliance (for remittance)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎯 Strategy</h3>
+                    <ul>
+                        <li>Phase 1: Launch as "tech platform" (no license needed)</li>
+                        <li>Phase 2: Partner with licensed entities</li>
+                        <li>Phase 3: Apply for licenses (2+ years operation)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="metric" style="margin-top: 40px;">
+                <div class="metric-value">₹40 Lakh</div>
+                <div class="metric-label">Budget Allocated for Compliance in Year 1</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Team -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">14 / 18</div>
+        <div class="content">
+            <h2>Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-avatar">👨‍💼</div>
+                    <div class="team-name">Hitesh Kamisetty</div>
+                    <div class="team-role">CEO & Co-Founder</div>
+                    <div class="team-desc">B.Tech Graduate<br>Vision & Strategy</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">👨‍💻</div>
+                    <div class="team-name">Sowjanya</div>
+                    <div class="team-role">CTO & Co-Founder</div>
+                    <div class="team-desc">B.Tech Graduate<br>Technology & Architecture</div>
+                </div>
+                <div class="team-member">
+                    <div class="team-avatar">💼</div>
+                    <div class="team-name">Karthik</div>
+                    <div class="team-role">CFO & Co-Founder</div>
+                    <div class="team-desc">B.Tech Graduate<br>Finance & Operations</div>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 60px;">
+                <h3 style="text-align: center; margin-bottom: 25px;">Hiring Plan Post-Funding</h3>
+                <div class="two-column">
+                    <div>
+                        <h3 style="font-size: 20px; margin-bottom: 15px;">Month 1-2</h3>
+                        <ul>
+                            <li>2 Senior Developers (React + Node.js)</li>
+                            <li>1 Blockchain Developer (Solidity)</li>
+                            <li>1 Product Designer</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 20px; margin-bottom: 15px;">Month 3-6</h3>
+                        <ul>
+                            <li>VP Operations</li>
+                            <li>Head of Marketing</li>
+                            <li>2 Customer Support Specialists</li>
+                            <li>1 Compliance Officer</li>
+                            <li>3 Additional Developers</li>
+                            <li>2 Business Development Managers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15: Investment Ask -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">15 / 18</div>
+        <div class="content">
+            <h2>Investment Opportunity</h2>
+            <div class="grid-3">
+                <div class="metric">
+                    <div class="metric-value">₹50L - ₹2Cr</div>
+                    <div class="metric-label">Seed Round Target</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">₹5-10 Cr</div>
+                    <div class="metric-label">Pre-Money Valuation (Negotiable)</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">5-12%</div>
+                    <div class="metric-label">Equity Offered</div>
+                </div>
+            </div>
+            <h3 style="margin-top: 50px; margin-bottom: 25px; text-align: center;">Use of Funds (₹2 Crore)</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Allocation</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Product Development (5 developers)</td>
+                        <td>₹50 Lakh</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td>Legal & Compliance (Registration, licenses)</td>
+                        <td>₹40 Lakh</td>
+                        <td>20%</td>
+                    </tr>
+                    <tr>
+                        <td>Infrastructure (AWS, security, tools)</td>
+                        <td>₹30 Lakh</td>
+                        <td>15%</td>
+                    </tr>
+                    <tr>
+                        <td>Marketing & User Acquisition</td>
+                        <td>₹50 Lakh</td>
+                        <td>25%</td>
+                    </tr>
+                    <tr>
+                        <td>Operations (Office, customer support)</td>
+<td>₹20 Lakh</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Reserve Fund</td>
+<td>₹10 Lakh</td>
+<td>5%</td>
+</tr>
+<tr style="background: rgba(255,255,255,0.1); font-weight: 600;">
+<td><strong>TOTAL</strong></td>
+<td><strong>₹2 Crore</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Slide 16: Milestones -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">16 / 18</div>
+        <div class="content">
+            <h2>Milestones & Roadmap</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Pre-Funding (Now)</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Foundation Complete</div>
+                        <div class="timeline-desc">✅ Complete file structure created | ✅ Technical architecture finalized | ✅ Feature list defined | 🔄 MVP development (50% complete)</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Month 1-2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">MVP Launch</div>
+                        <div class="timeline-desc">Team hiring complete | MVP launch (Exchange + Payroll) | 1,000 beta users | ₹1 Cr daily volume</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Month 3-4</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Product Expansion</div>
+                        <div class="timeline-desc">Add Remittance + SIP | 10,000 users | ₹10 Cr daily volume | First revenue: ₹30 L/month</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Month 5-6</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Merchant Onboarding</div>
+                        <div class="timeline-desc">Payment processing live | 1,000 merchants onboarded | 30,000 users | Revenue: ₹1 Cr/month</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Month 7-12</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Full Ecosystem Launch</div>
+                        <div class="timeline-desc">Gold tokenization | DAO + NFT features | SocialFi app launch | 150,000 users | Revenue: ₹2 Cr/month | Break-even + profitable</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Year 2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Series A & Scale</div>
+                        <div class="timeline-desc">Series A funding (₹20-50 Cr) | 500,000 users | Revenue: ₹6-7 Cr/month | Apply for exchange license</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Why Invest Now -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">17 / 18</div>
+        <div class="content">
+            <h2>Why Invest in CryptoVerse India Now?</h2>
+            <div class="grid-3">
+                <div class="feature-box">
+                    <div class="feature-icon">⏰</div>
+                    <div class="feature-title">Perfect Timing</div>
+                    <div class="feature-desc">India crypto adoption growing 200% YoY. Regulations becoming clearer. First-mover advantage in payroll/payments/gold tokenization.</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Huge Market</div>
+                    <div class="feature-desc">₹19,000+ Cr TAM. 5+ Crore crypto users in India. $100 Billion remittance market. Largely untapped opportunity.</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-title">Unique Product</div>
+                    <div class="feature-desc">9 products in 1 platform. Features no competitor has (payroll, remittance, gold tokenization, DAO management).</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Strong Economics</div>
+                    <div class="feature-desc">70%+ profit margins. Low CAC (₹500). High LTV (₹50,000+). Multiple revenue streams de-risk the business.</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-title">Proven Model</div>
+                    <div class="feature-desc">CoinDCX: ₹18,000 Cr valuation in 4 years. CoinSwitch: ₹16,000 Cr. We have MORE features than both combined.</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💎</div>
+                    <div class="feature-title">Early Stage Entry</div>
+                    <div class="feature-desc">Get in at ₹5-10 Cr valuation. 100x potential in 5 years (₹10,000 Cr projected valuation). Current 50% MVP complete.</div>
+                </div>
+            </div>
+            <div class="metric" style="margin-top: 50px;">
+                <div class="metric-value">₹18,000 Cr → ₹36L Cr</div>
+                <div class="metric-label">If you invested ₹2L in CoinDCX's seed round, it would be worth ₹36 Lakh+ today (180x return). We offer even MORE products.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Thank You -->
+    <div class="slide">
+        <div class="logo">CryptoVerse India</div>
+        <div class="slide-number">18 / 18</div>
+        <div class="content">
+            <h1>Let's Build India's Crypto Future Together</h1>
+            <p class="subtitle" style="font-size: 28px; margin-top: 30px;">Join us in democratizing blockchain technology for 1.4 billion Indians</p>
+            <div class="contact-info">
+                <p style="margin-bottom: 20px; font-size: 24px; color: #fff;">Contact Us</p>
+                <p style="margin-bottom: 15px;"><strong style="color: #fff;">Hitesh Kamisetty</strong> - CEO & Founder</p>
+                <p><a href="mailto:hiteshkamisetty9@gmail.com">hiteshkamisetty9@gmail.com</a></p>
+                <p style="margin-top: 15px;"><a href="tel:+917386249004">+91 7386249004</a></p>
+                <p style="margin-top: 30px; color: #666; font-size: 18px;">www.cryptoverseindia.com</p>
+            </div>
+            <div style="margin-top: 60px; padding: 40px; background: rgba(26, 26, 26, 0.8); border-radius: 16px; border: 1px solid #333;">
+                <h3 style="text-align: center; margin-bottom: 20px;">Next Steps</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📞</div>
+                        <div style="font-size: 16px; color: #999;">Schedule a call to discuss the opportunity</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">💻</div>
+                        <div style="font-size: 16px; color: #999;">Live product demo & technical walkthrough</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📄</div>
+                        <div style="font-size: 16px; color: #999;">Due diligence & term sheet discussion</div>
+                    </div>
+                </div>
+            </div>
+            <p class="tagline" style="margin-top: 60px; font-size: 20px;">"The future of finance is decentralized. The future of India is crypto."</p>
+        </div>
+    </div>
+</div>
+
+<div class="scroll-indicator">Scroll down ↓</div>
+
+<div class="controls">
+    <button class="btn" id="prevBtn">← Previous</button>
+    <button class="btn" id="nextBtn">Next →</button>
+</div>
+
+<script>
+    // Initialize variables
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+        threshold: 0.3,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                const slideIndex = Array.from(slides).indexOf(entry.target);
+                currentSlide = slideIndex;
+                updateProgress();
+                updateButtons();
+            }
+        });
+    }, observerOptions);
+
+    slides.forEach(slide => observer.observe(slide));
+
+    // Smooth scroll to slide
+    function scrollToSlide(n) {
+        if (n >= 0 && n < totalSlides) {
+            slides[n].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function updateProgress() {
+        const progress = ((currentSlide + 1) / totalSlides) * 100;
+        progressBar.style.width = progress + '%';
+        
+        // Hide scroll indicator after first slide
+        if (currentSlide > 0) {
+            scrollIndicator.style.opacity = '0';
+        } else {
+            scrollIndicator.style.opacity = '1';
+        }
+    }
+
+    function updateButtons() {
+        prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+    }
+
+    // Button click handlers
+    prevBtn.addEventListener('click', () => {
+        if (currentSlide > 0) {
+            scrollToSlide(currentSlide - 1);
+        }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (currentSlide < totalSlides - 1) {
+            scrollToSlide(currentSlide + 1);
+        }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            if (currentSlide > 0) scrollToSlide(currentSlide - 1);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            if (currentSlide < totalSlides - 1) scrollToSlide(currentSlide + 1);
+        } else if (e.key === 'Home') {
+            scrollToSlide(0);
+        } else if (e.key === 'End') {
+            scrollToSlide(totalSlides - 1);
+        }
+    });
+
+    // Update progress on scroll
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                updateProgress();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // Initialize
+    updateProgress();
+    updateButtons();
+</script>
+</body>
+</html>
